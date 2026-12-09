@@ -1,23 +1,8 @@
-# AccessAble — frontend
+# AccessAble — static front-end (design-matched)
 
-Vite + React + TypeScript.
+Pages: `index.html` (landing), `signup.html` (4-step profile), `browse.html` (faceted filters), `opportunity.html` (list + detail + AI guide), `post.html` (employer form).
+Run: `npx serve .` (or open index.html). Data in `js/data.js`; posts/profiles persist in localStorage.
+TODO for production: real Google OAuth, backend + file upload, LLM calls for Simplify/Check my fit/AI Find.
 
-```bash
-cp .env.example .env    # set VITE_API_URL, and VITE_USE_MOCKS=false once the API is up
-npm install
-npm run dev             # http://localhost:5173
-npm run build           # type-check + production build to dist/
-```
-
-| Route | Page |
-|---|---|
-| `/` | Landing |
-| `/browse?type=&q=` | Browse with faceted filters |
-| `/opportunities/:id` | Listing + detail + AI guide |
-| `/signup` | 4-step access profile |
-| `/post` | Employer posting form |
-
-- **API contract:** `src/types/*` and the typed functions in `src/services/*`. The client is in `src/services/apiClient.ts`.
-- **Mocks:** `src/mocks/*` are used when `VITE_USE_MOCKS=true`. They persist to localStorage.
-- **Styles:** each page injects its own stylesheet (`main.css` or `browse.css`) through `usePageTheme`, because the two design systems share class names.
-- **Deploying:** the app uses client-side routing, so configure the host to serve `index.html` for unknown paths.
+Backgrounds: assets/bg-blue.jpg (landing hero, browse, detail) and assets/bg-dunes.jpg (sign-up, AI card); both dimmed via CSS gradient overlays in css/styles.css.
+Place your waterfall photo at assets/hero-water.jpg (optional)
